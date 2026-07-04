@@ -1,0 +1,7 @@
+device: /dev/video0
+image_topic: /down_camera/color/image_raw
+frame_id: down_camera
+width: 640
+height: 480
+fps: 120.0
+use_mjpeg: true

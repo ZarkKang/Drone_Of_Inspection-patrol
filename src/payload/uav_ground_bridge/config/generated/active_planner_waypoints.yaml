@@ -1,0 +1,21 @@
+mode: 4
+source:
+  task_id: TASK-20260627-001
+  drone_code: DRONE001
+  coordinate_frame: camera_init
+points:
+- - 0.0
+  - 0.0
+  - 0.8
+  - 0.0
+  - 5.0
+- - 1.0
+  - 0.0
+  - 0.8
+  - 0.0
+  - 5.0
+- - 1.0
+  - 1.0
+  - 0.8
+  - 1.57
+  - 5.0

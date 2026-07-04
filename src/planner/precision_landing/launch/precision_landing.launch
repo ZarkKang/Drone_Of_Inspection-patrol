@@ -1,0 +1,13 @@
+<launch>
+  <arg name="config" default="$(find precision_landing)/config/precision_landing.yaml"/>
+  <arg name="start_usb_camera" default="true"/>
+  <arg name="usb_camera_config" default="$(find precision_landing)/config/usb_camera.yaml"/>
+
+  <node if="$(arg start_usb_camera)" pkg="precision_landing" type="usb_camera_node" name="down_usb_camera" output="screen">
+    <rosparam command="load" file="$(arg usb_camera_config)"/>
+  </node>
+
+  <node pkg="precision_landing" type="precision_landing_node" name="precision_landing" output="screen">
+    <rosparam command="load" file="$(arg config)"/>
+  </node>
+</launch>

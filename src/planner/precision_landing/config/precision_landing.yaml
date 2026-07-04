@@ -1,0 +1,67 @@
+# Topics
+image_topic: /down_camera/color/image_raw
+odom_topic: /Odom_high_freq
+command_topic: /position_cmd
+takeoff_land_topic: /px4ctrl/takeoff_land
+start_topic: /precision_landing/start
+debug_image_topic: /precision_landing/debug_image
+publish_debug_image: true
+
+# Target circle
+target_color: red          # red, green, blue, or any
+principal_u: 320.0         # image principal/neutral target pixel u
+principal_v: 240.0         # image principal/neutral target pixel v
+target_diameter_cm: 40.0   # real landing-circle diameter
+target_u_offset_cm: 0.0    # positive moves desired target right in the image
+target_v_offset_cm: 10.0    # positive moves desired target down in the image
+landing_tolerance_cm: 5.0  # LAND only after center error is within this real distance
+pixel_tolerance: 80.0      # fallback only if allow_pixel_tolerance_fallback is true
+allow_pixel_tolerance_fallback: false
+stable_frames: 5
+
+# Fake detection log output. This only prints logs; it does not affect camera detection or landing control.
+fake_detection_print_enabled: true
+fake_detection_print_rate: 1.0       # Hz
+fake_detection_print_color: green      # red, green, or blue
+fake_detection_print_radius: 40.0
+fake_detection_print_fill_ratio: 0.80
+
+# Visual detection thresholds in HSV. Tune these for your camera and lighting.
+red_lower1: [0, 80, 60]
+red_upper1: [10, 255, 255]
+red_lower2: [160, 80, 60]
+red_upper2: [179, 255, 255]
+green_lower: [40, 70, 50]
+green_upper: [90, 255, 255]
+blue_lower: [95, 70, 50]
+blue_upper: [135, 255, 255]
+min_area: 200.0
+min_radius: 30.0
+min_circularity: 0.55
+min_fill_ratio_for_landing: 0.2
+
+# Precision landing control. These limits only affect precision_landing_node.
+command_rate: 30.0
+pixel_to_vel_gain: 0.0012
+use_centimeter_control: true
+cm_to_vel_gain: 0.01
+max_xy_vel: 0.15
+max_z_vel: 0.05
+max_xy_step: 0.08
+lookahead_time: 0.5
+descent_speed: 0.10
+min_align_height: 0.5
+
+# Camera-to-body sign convention. Tune if the drone moves away from the circle.
+body_x_from_pixel_v_sign: -1.0
+body_y_from_pixel_u_sign: -1.0
+
+# If the circle is not found for this long, stop precision control and land.
+lost_target_timeout: 3.0
+land_when_lost_timeout: true
+descend_while_lost: false
+image_timeout: 0.5
+
+# Must be greater than px4ctrl msg_timeout/cmd so px4ctrl returns to AUTO_HOVER
+# before LAND is sent.
+cmd_timeout: 0.6

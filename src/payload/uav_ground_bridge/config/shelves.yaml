@@ -1,0 +1,30 @@
+version: 1
+coordinate_frame: "camera_init"
+shelves:
+  - shelf_id: "A01"
+    shelf_name: "Area A shelf 01"
+    position:
+      x: 0.0
+      y: 0.0
+      z: 0.8
+    yaw_rad: 0.0
+    arrival_radius_m: 0.30
+    dwell_time_s: 5.0
+  - shelf_id: "A03"
+    shelf_name: "Area A shelf 03"
+    position:
+      x: 1.0
+      y: 0.0
+      z: 0.8
+    yaw_rad: 0.0
+    arrival_radius_m: 0.30
+    dwell_time_s: 5.0
+  - shelf_id: "B02"
+    shelf_name: "Area B shelf 02"
+    position:
+      x: 1.0
+      y: 1.0
+      z: 0.8
+    yaw_rad: 1.57
+    arrival_radius_m: 0.30
+    dwell_time_s: 5.0

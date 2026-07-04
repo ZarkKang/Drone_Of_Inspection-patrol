@@ -1,0 +1,182 @@
+<launch>
+    <!-- number of moving objects -->
+    <arg name="obj_num" value="10" />
+    <arg name="drone_id" value="0"/>
+
+    <arg name="map_size_x" value="20"/>
+    <arg name="map_size_y" value="20"/>
+    <arg name="map_size_z" value="2.0"/>
+    <!-- <arg name="odom_topic" value="/vins_fusion/imu_propagate"/> -->
+    <arg name="odom_topic" value="/Odom_high_freq"/>
+    <arg name="enable_precision_landing" value="false"/>
+    <arg name="precision_landing_start_topic" value="/precision_landing/start"/>
+    <arg name="precision_landing_config" value="$(find precision_landing)/config/precision_landing.yaml"/>
+    <!-- Precision landing is retained but disabled by default. -->
+    <arg name="start_usb_camera" value="false"/>
+    <arg name="usb_camera_config" value="$(find precision_landing)/config/usb_camera.yaml"/>
+    
+    <arg name="traj_server_auto_yaw" value="false"/>
+    <arg name="traj_server_use_odom_yaw_as_fixed" value="false"/>
+    <arg name="traj_server_fixed_yaw" value="0.0"/>
+    <arg name="use_mode4_points" default="true"/>
+    <arg name="mode4_points_file" default="$(env HOME)/Auto-planner/REAL_DRONE_400-main/src/user_command/multipoint/config/points.yaml"/>
+
+    <rosparam if="$(arg use_mode4_points)" command="load" file="$(arg mode4_points_file)" ns="/mode4"/>
+    
+    <!-- main algorithm params -->
+    <include file="$(find ego_planner)/launch/advanced_param_exp.xml">
+        <arg name="drone_id" value="$(arg drone_id)"/>
+        <arg name="map_size_x_" value="$(arg map_size_x)"/>
+        <arg name="map_size_y_" value="$(arg map_size_y)"/>
+        <arg name="map_size_z_" value="$(arg map_size_z)"/>
+        <arg name="odometry_topic" value="$(arg odom_topic)"/>
+        <arg name="obj_num_set" value="$(arg obj_num)" />
+        <!-- camera pose: transform of camera frame in the world frame -->
+        <!-- depth topic: depth image, 640x480 by default -->
+        <!-- don't set cloud_topic if you already set these ones! -->
+        <arg name="camera_pose_topic" value="nouse1"/>
+        <arg name="depth_topic" value="/camera/depth/image_rect_raw"/>
+        <!-- topic of point cloud measurement, such as from LIDAR  -->
+        <!-- don't set camera pose and depth, if you already set this one! -->
+        <arg name="cloud_topic" value="/cloud_registered"/>
+        <!-- intrinsic params of the depth camera -->
+        <arg name="cx" value="323.3316345214844"/>
+        <arg name="cy" value="234.95498657226562"/>
+        <arg name="fx" value="384.39654541015625"/>
+        <arg name="fy" value="384.39654541015625"/>
+        <!-- maximum velocity and acceleration the drone will reach -->
+       <!-- <arg name="max_vel" value="1.25" /> -->
+        <arg name="max_vel" value="0.7" />
+        <arg name="max_acc" value="1.5" />
+        <!--always set to 1.5 times grater than sensing horizen-->
+        <arg name="planning_horizon" value="6" />
+        <arg name="use_distinctive_trajs" value="false" />
+        <arg name="enable_precision_landing" value="$(arg enable_precision_landing)" />
+        <arg name="precision_landing_start_topic" value="$(arg precision_landing_start_topic)" />
+        <!-- 1: use 2D Nav Goal to select goal  -->
+        <!-- 2: use global waypoints below  -->
+        <arg name="flight_type" value="2" />
+        <arg name="use_mode4_points" value="$(arg use_mode4_points)" />
+        <!-- global waypoints -->
+        <!-- It generates a piecewise min-snap traj passing all waypoints -->
+        <arg name="point_num" value="11" />
+         <!--   
+        <arg name="point0_x" value="0.0" />
+        <arg name="point0_y" value="-1.0" />
+        <arg name="point0_z" value="0.6" />
+  
+        <arg name="point1_x" value="1.0" />
+        <arg name="point1_y" value="1.0" />
+        <arg name="point1_z" value="0.5" />
+-->
+          
+        <arg name="point0_x" value="2.56" />
+        <arg name="point0_y" value="-0.7" />
+        <arg name="point0_z" value="0.8" />
+
+        <arg name="point1_x" value="2.79" />
+        <arg name="point1_y" value="0.18" />
+        <arg name="point1_z" value="0.8" />
+  
+        <arg name="point2_x" value="0.85" />
+        <arg name="point2_y" value="0.82" />
+        <arg name="point2_z" value="0.8" />
+
+        <arg name="point3_x" value="1.398" />
+        <arg name="point3_y" value="2.19" />
+        <arg name="point3_z" value="0.8" />
+
+        <arg name="point4_x" value="0.279" />
+        <arg name="point4_y" value="2.41" />
+        <arg name="point4_z" value="0.8" />
+
+        <arg name="point5_x" value="0.52" />
+        <arg name="point5_y" value="2.58" />
+        <arg name="point5_z" value="1.3" />
+        
+        <arg name="point6_x" value="0.279" />
+        <arg name="point6_y" value="2.41" />
+        <arg name="point6_z" value="0.8" />
+        
+        <arg name="point7_x" value="1.398" />
+        <arg name="point7_y" value="2.19" />
+        <arg name="point7_z" value="0.8" />
+        
+        <arg name="point8_x" value="3.13" />
+        <arg name="point8_y" value="1.66" />
+        <arg name="point8_z" value="0.8" />
+        
+        <arg name="point9_x" value="5.15" />
+        <arg name="point9_y" value="1.98" />
+        <arg name="point9_z" value="0.8" />
+        
+        <arg name="point10_x" value="4.018" />
+        <arg name="point10_y" value="-0.968" />
+        <arg name="point10_z" value="0.5" />
+        
+        <arg name="point11_x" value="4.01" />
+        <arg name="point11_y" value="-0.99" />
+        <arg name="point11_z" value="0.5" />
+        
+        <arg name="point12_x" value="4.01" />
+        <arg name="point12_y" value="-0.99" />
+        <arg name="point12_z" value="0.5" />
+        
+        <!-- <arg name="point13_x" value="4.01" />
+        <arg name="point13_y" value="-0.99" />
+        <arg name="point13_z" value="0.5" /> -->
+        
+       <!-- <arg name="point0_x" value="0.47" />
+        <arg name="point0_y" value="1.26" />
+        <arg name="point0_z" value="0.50" />
+
+        <arg name="point1_x" value="0.50" />
+        <arg name="point1_y" value="2.98" />
+        <arg name="point1_z" value="0.50" />
+
+        <arg name="point2_x" value="1.7" />
+        <arg name="point2_y" value="4.0" />
+        <arg name="point2_z" value="0.50" />
+
+        <arg name="point3_x" value="3.85" />
+        <arg name="point3_y" value="4.00" />
+        <arg name="point3_z" value="0.50" />
+
+        <arg name="point4_x" value="2.12" />
+        <arg name="point4_y" value="3.91" />
+        <arg name="point4_z" value="0.5" />
+
+
+        <arg name="point5_x" value="4.0" />
+        <arg name="point5_y" value="4.0" />
+        <arg name="point5_z" value="0.5" />
+        
+        <arg name="point6_x" value="4.0" />
+        <arg name="point6_y" value="4.0" />
+        <arg name="point6_z" value="0.5" />  -->
+        
+
+    </include>
+    <!-- trajectory server -->
+    <node pkg="ego_planner" name="drone_$(arg drone_id)_traj_server" type="traj_server" output="screen">
+        <!-- <remap from="position_cmd" to="/setpoints_cmd"/> -->
+        <remap from="~planning/bspline" to="drone_$(arg drone_id)_planning/bspline"/>
+        <remap from="~odom" to="$(arg odom_topic)"/>
+        <param name="traj_server/time_forward" value="1.0" type="double"/>
+        <param name="traj_server/auto_yaw" value="$(arg traj_server_auto_yaw)" type="bool"/>
+        <param name="traj_server/use_odom_yaw_as_fixed" value="$(arg traj_server_use_odom_yaw_as_fixed)" type="bool"/>
+        <param name="traj_server/fixed_yaw" value="$(arg traj_server_fixed_yaw)" type="double"/>
+        <param name="traj_server/use_mode4_yaw" value="$(arg use_mode4_points)" type="bool"/>
+    </node>
+
+    <!-- Keep the precision-landing module available without starting it. -->
+    <group if="$(arg enable_precision_landing)">
+        <node if="$(arg start_usb_camera)" pkg="precision_landing" name="down_usb_camera" type="usb_camera_node" output="screen">
+            <rosparam command="load" file="$(arg usb_camera_config)" />
+        </node>
+
+        <node pkg="precision_landing" name="precision_landing" type="precision_landing_node" output="screen">
+            <rosparam command="load" file="$(arg precision_landing_config)" />
+        </node>
+    </group>
+</launch>
