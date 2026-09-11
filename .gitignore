@@ -1,3 +1,4 @@
+# ROS / catkin
 build/
 devel/
 install/
@@ -8,19 +9,62 @@ logs/
 *.db3
 *.pcd
 *.ply
+
+# Third-party — install via system/package manager, do not vendor
+ceres-solver-*/
+glog/
+gflags/
+eigen/
+pcl/
+librealsense*/
+catkin_ws/
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.so.*
+*.lo
+*.la
+.libs/
+*.deps/
+
+# Archives / backups
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*_v[0-9]*.zip
+
+# Runtime / calibration logs
+extrinsic_calib_logs/
+calib_logs/
+*.log
+*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Media
 *.mp4
 *.avi
 *.mkv
 *.mov
-__pycache__/
-*.py[cod]
-*.log
-*.jsonl
+
+# IDE / OS
 .vscode/
 .idea/
 *.swp
 *~
+.DS_Store
+Thumbs.db
+
+# Secrets
 .env
+.env.*
 *.pem
 *.key
 id_rsa
